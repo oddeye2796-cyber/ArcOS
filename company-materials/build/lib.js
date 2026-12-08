@@ -6,7 +6,8 @@ const { applyTheme } = require(SKILL + '/scripts/apply_theme.js');
 const ASSETS = path.join(__dirname, '..', 'assets');
 const dims = JSON.parse(fs.readFileSync(path.join(ASSETS, 'dims.json')));
 
-const FONT = 'Malgun Gothic';
+const FONT = 'Pretendard';
+const sz = n => (n >= 28 ? n : n > 20 ? Math.round(n * 1.06 * 2) / 2 : Math.round(n * 1.22 * 2) / 2);
 const THEME = {
   name: 'IMPIX',
   headFontFace: FONT,
@@ -30,17 +31,20 @@ function makeDeck(docLabel, title) {
     title: 'CONTENT',
     background: { color: 'FFFFFF' },
     objects: [
-      { placeholder: { options: { name: 'title', type: 'title', x: 0.6, y: 0.6, w: 12.13, h: 0.8, fontSize: 30, bold: true, color: C.text2, align: 'left', valign: 'middle', margin: 0 }, text: '' } },
-      { text: { text: 'IMPIX  |  ' + docLabel, options: { x: 0.6, y: 7.02, w: 6, h: 0.28, fontSize: 10, color: C.accent3, margin: 0 } } },
+      { placeholder: { options: { name: 'title', type: 'title', x: 0.6, y: 0.6, w: 12.13, h: 0.8, fontSize: 32, bold: true, color: C.text2, align: 'left', valign: 'middle', margin: 0 }, text: '' } },
+      { text: { text: 'IMPIX  |  ' + docLabel, options: { x: 0.6, y: 7.02, w: 6, h: 0.28, fontSize: 11, color: C.accent3, margin: 0 } } },
     ],
-    slideNumber: { x: 11.9, y: 7.02, w: 0.83, h: 0.28, fontSize: 10, color: C.accent3, align: 'right' },
+    slideNumber: { x: 11.9, y: 7.02, w: 0.83, h: 0.28, fontSize: 11, color: C.accent3, align: 'right' },
   });
   pres.defineSlideMaster({ title: 'DARK', background: { color: '1B2A55' }, objects: [] });
   return { pres, C };
 }
 
 function T(s, text, x, y, w, h, o = {}) {
-  s.addText(text, Object.assign({ x, y, w, h, fontSize: 14, color: '1C2333', margin: 0, valign: 'top', isTextBox: true, fontFace: FONT }, o));
+  o = Object.assign({}, o);
+  if (o.fontSize) o.fontSize = sz(o.fontSize); else o.fontSize = sz(14);
+  if (Array.isArray(text)) text = text.map(r => (r.options && r.options.fontSize) ? Object.assign({}, r, { options: Object.assign({}, r.options, { fontSize: sz(r.options.fontSize) }) }) : r);
+  s.addText(text, Object.assign({ x, y, w, h, color: '1C2333', margin: 0, valign: 'top', isTextBox: true, fontFace: FONT }, o));
 }
 
 function kicker(s, C, txt, dark) {
@@ -88,9 +92,9 @@ function stat(s, C, x, y, w, h, num, unit, label, sub) {
 function bar(pres, s, o) {
   s.addChart(pres.charts.BAR, [{ name: o.name || o.title, labels: o.labels, values: o.values }], {
     x: o.x, y: o.y, w: o.w, h: o.h, barDir: o.dir || 'col', chartColors: [o.color || HEX.blue], barGapWidthPct: 55,
-    showTitle: true, title: o.title, titleFontSize: 14, titleColor: HEX.navy, titleFontFace: '+mn-lt', titleBold: true,
-    showValue: true, dataLabelPosition: 'outEnd', dataLabelFontSize: 12, dataLabelColor: HEX.ink, dataLabelFontFace: '+mn-lt',
-    catAxisLabelColor: HEX.slate, catAxisLabelFontSize: 12, catAxisLabelFontFace: '+mn-lt',
+    showTitle: true, title: o.title, titleFontSize: 16, titleColor: HEX.navy, titleFontFace: '+mn-lt', titleBold: true,
+    showValue: true, dataLabelPosition: 'outEnd', dataLabelFontSize: 14, dataLabelColor: HEX.ink, dataLabelFontFace: '+mn-lt',
+    catAxisLabelColor: HEX.slate, catAxisLabelFontSize: 13, catAxisLabelFontFace: '+mn-lt',
     valAxisHidden: true, valAxisMinVal: 0, valGridLine: { style: 'none' }, catGridLine: { style: 'none' }, showLegend: false,
     dataLabelFormatCode: o.fmt || '#,##0',
   });
@@ -101,4 +105,4 @@ async function save(pres, file) {
   await applyTheme(file, THEME);
 }
 
-module.exports = { makeDeck, T, kicker, content, card, img, circleNum, pill, stat, bar, save, HEX, FONT, THEME };
+module.exports = { sz, makeDeck, T, kicker, content, card, img, circleNum, pill, stat, bar, save, HEX, FONT, THEME };

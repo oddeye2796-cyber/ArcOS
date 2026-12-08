@@ -22,8 +22,8 @@ function shotCards(s, y, h, items, imgH = 1.9) {
     card(s, C, x, y, w, h, { fill: { color: 'FFFFFF' }, line: { color: HEX.line, width: 0.75 } });
     img(s, it.img, x + 0.12, y + 0.12, w - 0.24, imgH);
     T(s, it.title, x + 0.2, y + imgH + 0.3, w - 0.4, 0.4, { fontSize: 17, bold: true, color: C.text2 });
-    T(s, it.sub, x + 0.2, y + imgH + 0.72, w - 0.4, 0.55, { fontSize: 12, color: C.accent3 });
-    T(s, bullets(it.bul), x + 0.2, y + imgH + 1.3, w - 0.4, h - imgH - 1.4, { fontSize: 12.5 });
+    T(s, it.sub, x + 0.2, y + imgH + 0.72, w - 0.4, 0.55, { fontSize: 11, color: C.accent3 });
+    T(s, bullets(it.bul), x + 0.2, y + imgH + 1.3, w - 0.4, h - imgH - 1.4, { fontSize: 11.5 });
   });
 }
 
@@ -81,7 +81,7 @@ pres.addSection({ title: '솔루션 개요' });
     const x = 0.6 + i * 2.45;
     card(s, C, x, 4.35, 2.33, 2.35, { fill: { color: 'FFFFFF' }, line: { color: HEX.line, width: 1 } });
     circleNum(s, C, i + 1, x + 0.22, 4.55, 0.5);
-    T(s, d[0], x + 0.22, 5.2, 1.95, 0.55, { fontSize: 15, bold: true, color: C.text2, valign: 'middle' });
+    T(s, d[0], x + 0.22, 5.2, 1.95, 0.55, { fontSize: 13.5, bold: true, color: C.text2, valign: 'middle' });
     T(s, d[1], x + 0.22, 5.8, 1.95, 0.85, { fontSize: 12 });
   });
 }
@@ -104,13 +104,51 @@ pres.addSection({ title: '솔루션 개요' });
     l[1].forEach(([t, w]) => { chip(s, t, cx, y + 0.23, w, 0.5); cx += w + 0.15; });
   });
   s.addShape('roundRect', { x: 0.6, y: 6.03, w: 8.75, h: 0.72, rectRadius: 0.1, fill: { color: 'FFFFFF' }, line: { color: HEX.line, width: 1, dashType: 'dash' }, objectName: 'legacy-bg' });
-  T(s, [{ text: '레거시 시스템  ', options: { bold: true, color: C.text2 } }, { text: 'ERP · MES · SCADA · PLC · QMS · WMS  (기존 시스템을 교체하지 않고 연계)', options: { color: C.accent3 } }], 0.85, 6.03, 8.3, 0.72, { fontSize: 13.5, valign: 'middle' });
+  T(s, [{ text: '레거시 시스템  ', options: { bold: true, color: C.text2 } }, { text: 'ERP · MES · SCADA · PLC · QMS · WMS  (교체 없이 연계)', options: { color: C.accent3 } }], 0.85, 6.03, 8.3, 0.72, { fontSize: 13.5, valign: 'middle' });
   s.addShape('roundRect', { x: 9.6, y: 1.75, w: 3.13, h: 5.0, rectRadius: 0.1, fill: { color: C.accent1 }, line: { type: 'none' }, objectName: 'energy-bg' });
   T(s, '에너지 효율화', 9.9, 1.98, 2.6, 0.4, { fontSize: 17, bold: true, color: C.background1 });
   chip(s, 'A.ESG', 9.9, 2.6, 2.55, 0.5, { nolIne: true });
   T(s, 'AI 에이전트 협업 기반 에너지 최적화, 탄소배출·RE100 대응', 9.9, 3.2, 2.55, 1.0, { fontSize: 13, color: C.background1 });
   chip(s, 'A.Station', 9.9, 4.45, 2.55, 0.5, { nolIne: true });
   T(s, 'AI로 설계·운영하는 에너지 자립형 인프라', 9.9, 5.05, 2.55, 1.0, { fontSize: 13, color: C.background1 });
+}
+
+// ---------- 4-2. 플랫폼 아키텍처 ----------
+{
+  const s = S('PLATFORM ARCHITECTURE', '임픽스 플랫폼 아키텍처');
+  const X0 = 0.6, LW = 1.7, BX = 2.4, BW = 7.2, GAP = 0.1;
+  const rows = [
+    { l: '사용자 접점', sub: '웹 · 태블릿 · 모바일', h: 0.62, items: ['경영진', '공장 관리자', '현장 작업자', '품질 · 설비 담당'] },
+    { l: '가시화', sub: 'Visualization', h: 0.72, items: ['디지털 트윈 · 메타버스 팩토리', 'A.ESG 통합관제'] },
+    { l: 'AI', sub: 'Intelligence', h: 0.82, items: ['A²Lab', 'Consense Bot', 'AI 오케스트레이션'], note: '온프레미스 sLM · GPU 서버 (사내 구축)' },
+    { l: '업무 시스템', sub: 'Applications', h: 0.88, items: ['Smart GMP', 'Smart HACCP', 'Smart M Factory', 'ARCFORGE'], note: 'MES · POP · EBRS · REMS · SCM · WMS · QMS' },
+    { l: '데이터 기반', sub: 'B²Lab', h: 1.08, items: ['C²  수집 · 통합', 'D²  저장 · 처리', 'E²  모니터링'], note: 'AAS · OPC-UA · KS X 9101 표준 데이터 모델', flow: true },
+    { l: '현장 · 설비', sub: 'Field', h: 0.62, items: ['PLC · 센서 · 설비', '로봇 · AGV', '기존 ERP · SCADA'] },
+  ];
+  let y = 1.6;
+  rows.forEach((r, i) => {
+    const dark = i === 4;
+    s.addShape('roundRect', { x: X0, y, w: LW, h: r.h, rectRadius: 0.1, fill: { color: C.text2 }, line: { type: 'none' }, objectName: 'arch-label-bg' });
+    T(s, [{ text: r.l, options: { bold: true, fontSize: 14, color: C.background1, breakLine: true } }, { text: r.sub, options: { fontSize: 10.5, color: C.accent5 } }], X0, y, LW, r.h, { align: 'center', valign: 'middle' });
+    s.addShape('roundRect', { x: BX, y, w: BW, h: r.h, rectRadius: 0.1, fill: { color: dark ? 'DCE8F6' : C.background2 }, line: { type: 'none' }, objectName: 'arch-body-bg' });
+    const n = r.items.length, pad = 0.15, noteH = r.note ? 0.3 : 0;
+    const cw = (BW - pad * 2 - 0.1 * (n - 1)) / n, ch = r.h - 0.24 - noteH;
+    r.items.forEach((t, k) => {
+      const cx = BX + pad + k * (cw + 0.1);
+      chip(s, t, cx, y + 0.12, cw, ch, { size: 11, nolIne: true });
+      if (r.flow && k < n - 1) T(s, '›', cx + cw - 0.02, y + 0.12, 0.14, ch, { fontSize: 14, bold: true, color: C.accent1, align: 'center', valign: 'middle' });
+    });
+    if (r.note) T(s, r.note, BX + pad, y + r.h - noteH - 0.05, BW - pad * 2, noteH, { fontSize: 11.5, color: C.accent3, align: 'center', valign: 'middle' });
+    y += r.h + GAP;
+  });
+  const ey = 1.6, eh = y - GAP - 1.6;
+  s.addShape('roundRect', { x: 9.8, y: ey, w: 2.93, h: eh, rectRadius: 0.1, fill: { color: C.accent1 }, line: { type: 'none' }, objectName: 'arch-energy-bg' });
+  T(s, '에너지 효율화', 10.05, ey + 0.2, 2.45, 0.4, { fontSize: 15, bold: true, color: C.background1 });
+  chip(s, 'A.ESG', 10.05, ey + 0.75, 2.43, 0.5, { nolIne: true, size: 12 });
+  T(s, '설비별 AI 에이전트가 에너지 흐름을 예측 · 최적화', 10.05, ey + 1.32, 2.43, 0.95, { fontSize: 11.5, color: C.background1 });
+  chip(s, 'A.Station', 10.05, ey + 2.4, 2.43, 0.5, { nolIne: true, size: 12 });
+  T(s, 'AI로 설계 · 운영하는 에너지 자립형 인프라', 10.05, ey + 2.97, 2.43, 0.8, { fontSize: 11.5, color: C.background1 });
+  T(s, '데이터 기반 · 업무 시스템과 연계해 공정 데이터와 에너지 데이터를 함께 분석합니다.', 10.05, ey + eh - 1.15, 2.43, 0.95, { fontSize: 11, color: C.background1, valign: 'bottom' });
 }
 
 // ---------- 5. 제품 라인업 ----------
@@ -131,8 +169,8 @@ pres.addSection({ title: '솔루션 개요' });
     const x = 0.6 + (i % 3) * 4.14, y = 1.75 + Math.floor(i / 3) * 1.7;
     card(s, C, x, y, 3.85, 1.55);
     pill(s, C, p[0], x + 0.25, y + 0.17, 1.15, 0.3, { size: 11, fill: p[0] === '에너지' ? C.accent2 : p[0] === 'AI' ? C.accent1 : C.accent3, color: p[0] === '에너지' ? C.text2 : C.background1 });
-    T(s, p[1], x + 0.25, y + 0.55, 3.4, 0.38, { fontSize: 17, bold: true, color: C.text2 });
-    T(s, p[2], x + 0.25, y + 0.95, 3.4, 0.58, { fontSize: 12 });
+    T(s, p[1], x + 0.25, y + 0.5, 3.4, 0.38, { fontSize: 16, bold: true, color: C.text2 });
+    T(s, p[2], x + 0.25, y + 0.9, 3.4, 0.62, { fontSize: 11 });
   });
 }
 
@@ -484,7 +522,7 @@ pres.addSection({ title: '도입과 성과' });
     T(s, h, x + 0.2, 5.25, 2.55, 0.35, { fontSize: 15, bold: true, color: i === 3 ? C.accent2 : C.text2 });
     T(s, d, x + 0.2, 5.65, 2.55, 0.55, { fontSize: 12, color: i === 3 ? C.background1 : C.text1 });
   });
-  T(s, '온프레미스 AI 인프라: NVIDIA RTX PRO 6000 Blackwell(96GB VRAM) GPU 서버와 Gemma 8B~12B급 sLM을 활용합니다.', 0.6, 6.45, 12.13, 0.4, { fontSize: 12.5, color: C.accent3 });
+  T(s, '온프레미스 AI 인프라: 고성능 GPU 서버와 경량 sLM을 활용해, 데이터가 현장 밖으로 나가지 않는 구조로 구성합니다.', 0.6, 6.45, 12.13, 0.4, { fontSize: 12.5, color: C.accent3 });
 }
 
 // ---------- 22. 업종별 추천 구성 ----------
@@ -504,7 +542,7 @@ pres.addSection({ title: '도입과 성과' });
     card(s, C, 3.65, y, 9.08, 0.9);
     T(s, r[1], 3.9, y, 4.2, 0.9, { fontSize: 13, valign: 'middle' });
     let cx = 8.2;
-    r[2].forEach(m => { const w = Math.max(0.9, tw(m) + 0.4); chip(s, m, cx, y + 0.22, w, 0.46, { size: 11.5 }); cx += w + 0.08; });
+    r[2].forEach(m => { const w = Math.max(0.9, tw(m) * 1.1 + 0.4); chip(s, m, cx, y + 0.22, w, 0.46, { size: 12.5 }); cx += w + 0.08; });
   });
   T(s, '구성은 고객사의 공정과 규제 요건에 따라 달라집니다. 상세 구성은 진단 후 제안드립니다.', 0.6, 6.85, 12, 0.25, { fontSize: 11, color: C.accent3 });
 }

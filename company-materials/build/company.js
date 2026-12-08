@@ -89,7 +89,7 @@ pres.addSection({ title: '회사 소개' });
     { text: r[0], options: { bold: true, color: HEX.navy, fill: { color: HEX.tint } } },
     { text: r[1], options: { color: HEX.ink } },
   ]);
-  s.addTable(tr, { x: 0.6, y: 1.75, w: 7.5, colW: [1.6, 5.9], fontSize: 14, fontFace: L.FONT, border: { type: 'solid', pt: 0.5, color: HEX.line }, valign: 'middle', rowH: 0.52, margin: [0.04, 0.12, 0.04, 0.12], objectName: 'overview-table' });
+  s.addTable(tr, { x: 0.6, y: 1.75, w: 7.5, colW: [1.6, 5.9], fontSize: 15, fontFace: L.FONT, border: { type: 'solid', pt: 0.5, color: HEX.line }, valign: 'middle', rowH: 0.52, margin: [0.04, 0.12, 0.04, 0.12], objectName: 'overview-table' });
   s.addShape('roundRect', { x: 8.5, y: 1.75, w: 4.23, h: 4.7, rectRadius: 0.1, fill: { color: C.text2 }, line: { type: 'none' }, objectName: 'brand-panel' });
   T(s, 'BRAND STORY', 8.85, 2.05, 3.6, 0.3, { fontSize: 11, bold: true, color: C.accent2, charSpacing: 2 });
   T(s, '고객을 위한 최대의 가치, 가족을 위한 최고의 가치, 사회를 위한 최선의 가치를 제공하며 채움과 나눔을 실천하는 자율제조 전문 기업', 8.85, 2.45, 3.55, 2.2, { fontSize: 15, color: C.background1, lineSpacingMultiple: 1.15 });
